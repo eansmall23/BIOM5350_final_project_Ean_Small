@@ -66,8 +66,6 @@ Atom BSA values were summed by IMGT region to give BSA for CDR1, CDR2, CDR3 and 
 
 CDR lengths and all sequence analyses used the full variable-domain sequence from SAbDab rather than the residues modelled in the crystal structure, so that disordered loop residues were counted.
 
-**Sequence logos.** Within each CDR, gaps and insertions were placed by the IMGT convention: shorter loops lose positions from the loop apex outwards, and longer CDR3s gain insertions at positions 111 and 112 (111.1, 112.1, 111.2, …). Logos were generated with Logomaker 0.8.7 [ref]. Column height was information content (log₂20 − Shannon entropy), or residue frequency, multiplied by the fraction of sequences occupying that position. Positions occupied by fewer than 5% of sequences were omitted. After removing identical CDR1–3 sets, 438 sequences were used.
-
 **Sequence embedding.** IMGT-aligned sequences (all positions, or CDR positions only) were one-hot encoded (20 amino acids plus gap) for principal component analysis (scikit-learn 1.9.1) [ref]. They were also integer encoded for UMAP (umap-learn 0.5.12; Hamming distance, 15 neighbours, minimum distance 0.3, random seed 42) [ref]. Pairwise sequence identity was calculated over IMGT positions occupied in both sequences.
 
 ## Statistics

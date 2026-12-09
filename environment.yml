@@ -21,6 +21,5 @@ dependencies:
   - pip:
       - freesasa==2.2.1      # SASA (Lee-Richards)
       - hmmer==3.4.0.2       # hmmalign binary for IMGT numbering
-      - logomaker==0.8.7     # sequence logos
       - truststore>=0.10     # use the OS certificate store (works behind
                              # HTTPS-inspecting firewalls)

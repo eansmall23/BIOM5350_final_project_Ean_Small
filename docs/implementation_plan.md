@@ -21,7 +21,7 @@ It was written at the end of the project from the development history, so it des
 
 | | Researcher | AI assistant |
 |---|---|---|
-| Scientific direction | Posed the questions, chose analyses (BSA per region, framework as a region, CDR3 length, UMAP, logos), judged which results were meaningful | Proposed options when asked (e.g. extra panels), explained methods and interpretation |
+| Scientific direction | Posed the questions, chose analyses (BSA per region, framework as a region, CDR3 length, UMAP), judged which results were meaningful | Proposed options when asked (e.g. extra panels), explained methods and interpretation |
 | Implementation | — | Wrote and ran all code, chose libraries and parameters, debugged |
 | Design and presentation | Final say on figure content, colours, layout and wording | Produced drafts, applied requested changes, flagged inconsistencies (e.g. mislabelled panel h, panel-letter gaps) |
 | Verification | Reviewed every plot and number; questioned counts and filters (which led to the methods corrections) | Cross-checked outputs against independent sources; re-ran the full pipeline from scratch to confirm reproducibility |
@@ -46,7 +46,7 @@ superposition_qc.csv, aligned/       600 pass
    ▼
 bsa/cdr_bsa.csv (519) → rank_regions → bsa/region_ranking.csv (439 protein/peptide)
    │
-   ├── sequence   IMGT-aligned sequences → UMAP / PCA, CDR logos
+   ├── sequence   IMGT-aligned sequences → UMAP / PCA
    ├── plots      ggplot2 panels c–h
    ├── render     PyMOL renders + workflow schematic (panels a, h)
    ├── chimerax   ChimeraX sessions (panels b, h)   [optional]
@@ -132,7 +132,6 @@ Each phase lists what was built, the main decisions, and the checks that had to 
 - **Built:**
   - Full SAbDab VH sequences, IMGT-aligned.
   - UMAP (Hamming distance) and PCA (one-hot encoding), coloured by binding mode, CDR3 length and hallmark tetrad.
-  - CDR sequence logos using IMGT gap placement.
   - CDR3 length compared across binding-mode groups (Kruskal–Wallis test, then pairwise Mann–Whitney tests with Holm correction).
 - **Decisions:**
   - Use full sequences rather than crystal-modelled residues, so disordered loops aren't counted as gaps.
@@ -208,5 +207,5 @@ Each phase lists what was built, the main decisions, and the checks that had to 
 1. Logistic regression of framework-dominant binding on CDR3 length and F42 status, to separate the two effects.
 2. The CDR3-length test repeated on a non-redundant subset (one structure per nanobody, or per antigen).
 3. A per-position antigen-contact map along the IMGT numbering, showing which framework residues contact antigen.
-4. CDR logos split by binding mode (framework-dominant vs CDR3-dominant).
+4. CDR sequence logos (overall, and split by binding mode) to look for conserved motifs; explored during development but not included.
 5. The analysis restricted to camelid VHHs as a sensitivity check.

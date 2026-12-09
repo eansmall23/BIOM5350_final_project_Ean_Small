@@ -8,7 +8,7 @@
 #   fetch      SAbDab selection, structure download, IMGT numbering
 #   superpose  framework superposition + QC
 #   bsa        antigen pairing, buried surface area, region ranking
-#   sequence   UMAP/PCA embedding and CDR logos
+#   sequence   UMAP/PCA sequence embedding
 #   plots      ggplot2 figures (panels c-h)
 #   render     PyMOL structure renders + workflow schematic (panel a, h)
 #   chimerax   ChimeraX sessions (panel b, h)          [needs ChimeraX: ./install_chimerax.sh]
@@ -69,9 +69,8 @@ if want bsa; then
 fi
 
 if want sequence; then
-  say "sequence: UMAP/PCA embedding and CDR logos"
+  say "sequence: UMAP/PCA sequence embedding"
   $PYTHON src/sequence_embedding.py
-  $PYTHON src/cdr_logos.py
 fi
 
 # colours shared by every R plot (from src/bsa_palettes.py)
@@ -114,7 +113,7 @@ fi
 if want figure; then
   say "figure: collecting panels into results/figure/"
   B=results/bsa; F=results/figure
-  rm -rf "$F"; mkdir -p "$F"/{a_workflow,b_ensemble,c_cdr_lengths,d_e_umap,f_bsa_scatter,g_cdr3_by_region,h_examples,supplementary/logos,supplementary/embedding,data}
+  rm -rf "$F"; mkdir -p "$F"/{a_workflow,b_ensemble,c_cdr_lengths,d_e_umap,f_bsa_scatter,g_cdr3_by_region,h_examples,supplementary/embedding,data}
   cp $B/workflow/workflow_panel_grid.* $B/workflow/workflow_panel_strip.* "$F/a_workflow/" 2>/dev/null || true
   cp results/chimerax/*.cxs "$F/b_ensemble/" 2>/dev/null || true
   cp $B/cdr_length_histograms*.* "$F/c_cdr_lengths/"
@@ -125,11 +124,9 @@ if want figure; then
   cp $B/bsa_examples_ggplot.* "$F/h_examples/"
   cp $B/example_renders/*.png "$F/h_examples/" 2>/dev/null || true
   cp results/chimerax/examples/*.cxs "$F/h_examples/" 2>/dev/null || true
-  cp $B/logos/*.{pdf,png,svg} "$F/supplementary/logos/"
   cp $B/cdr_bsa.csv $B/region_ranking.csv $B/skipped.tsv results/vhh_table.csv \
      results/superposition_qc.csv results/pipeline_counts.json \
-     $B/embedding/sequence_embedding.csv $B/cdr3_length_by_region.csv \
-     $B/logos/cdr_aligned_sequences.csv "$F/data/"
+     $B/embedding/sequence_embedding.csv $B/cdr3_length_by_region.csv "$F/data/"
   echo "panels -> $F"
 fi
 

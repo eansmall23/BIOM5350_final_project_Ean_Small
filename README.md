@@ -47,7 +47,7 @@ can be set with `CHIMERAX=/path/to/ChimeraX`.
 | `fetch` | `src/fetch_sabdab_vhh.py` | `cif/`, `vhh/<id>.pdb` (IMGT-numbered), `vhh_table.csv` |
 | `superpose` | `src/superpose_vhh.py` | `aligned/`, `superposition_qc.csv` |
 | `bsa` | `src/cdr_bsa.py`, `src/rank_regions.py` | `full_cif/`, `bsa/cdr_bsa.csv`, `bsa/region_ranking.csv`, `bsa/skipped.tsv` |
-| `sequence` | `src/sequence_embedding.py`, `src/cdr_logos.py` | `bsa/embedding/`, `bsa/logos/` |
+| `sequence` | `src/sequence_embedding.py` | `bsa/embedding/` |
 | `plots` | `R/*.R` | ggplot2 panels in `bsa/` |
 | `render` | `src/render_bsa_examples.py`, `src/render_workflow_images.py`, `src/make_workflow_panel.py` | `bsa/example_renders/`, `bsa/workflow/` |
 | `chimerax` | `chimerax/*.py` | `chimerax/*.cxs` |
@@ -83,7 +83,7 @@ structure was dropped is in `results/superposition_qc.csv` and `results/bsa/skip
 | f | Most- vs second-most-buried region | `R/plot_bsa_scatter.R` | `f_bsa_scatter/` |
 | g | CDR3 length by most-buried region (+ stats printed) | `R/plot_cdr3_length_by_region.R` | `g_cdr3_by_region/` |
 | h | Example complexes (bars + structures) | `R/plot_bsa_examples.R`, `src/render_bsa_examples.py` | `h_examples/` |
-| — | CDR sequence logos, PCA and other UMAP colourings | `src/cdr_logos.py`, `R/plot_sequence_embedding.R` | `supplementary/` |
+| — | PCA and other UMAP colourings | `R/plot_sequence_embedding.R` | `supplementary/` |
 
 ## Settings
 
@@ -138,8 +138,7 @@ If it still fails, ask IT for the firewall's root certificate and run
   N 1.55, O 1.52, S/other 1.80 Å). Per atom, BSA = SASA(nanobody alone) −
   SASA(nanobody in complex), summed by IMGT region.
 - **Sequences**: full SAbDab VH sequences, IMGT-aligned; UMAP (Hamming,
-  15 neighbours, min_dist 0.3, seed 42) and PCA (one-hot); logos with
-  IMGT gap placement.
+  15 neighbours, min_dist 0.3, seed 42) and PCA (one-hot).
 
 The full methods text is in [`docs/methods.md`](docs/methods.md).
 
@@ -174,4 +173,3 @@ This pipeline was developed with an AI coding assistant (Claude Code). The resea
 - FreeSASA: Mitternacht, *F1000Research* 2016.
 - HMMER: Eddy, *PLoS Comput. Biol.* 2011.
 - UMAP: McInnes et al. 2018.
-- Logomaker: Tareen & Kinney, *Bioinformatics* 2020.
