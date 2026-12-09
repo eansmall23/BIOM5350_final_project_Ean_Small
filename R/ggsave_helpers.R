@@ -1,42 +1,44 @@
 # Shared helpers for the ggplot2 figures: font and PDF + PNG + SVG export.
 #
-# Works on macOS with or without XQuartz and on Linux:
-#   PDF  cairo_pdf if R has cairo, else Quartz (macOS), else pdf()
-#   PNG  ragg if installed, else cairo, else Quartz
+# Each format tries several graphics devices and keeps the first that can
+# actually draw the plot. (R can report cairo as available when it can't
+# render text, e.g. CRAN R on macOS without XQuartz -> "invalid font type".)
+#   PDF  cairo_pdf -> Quartz (macOS) -> pdf()
+#   PNG  ragg -> cairo -> Quartz
 #   SVG  svglite
 # Font: env FIG_FONT (default Arial on macOS, "sans" elsewhere).
 
 FIG_FONT <- Sys.getenv("FIG_FONT",
                        if (Sys.info()[["sysname"]] == "Darwin") "Arial" else "sans")
 
-.open_pdf <- function(file, width, height) {
-  if (capabilities("cairo")) {
-    grDevices::cairo_pdf(file, width = width, height = height)
-  } else if (capabilities("aqua")) {
-    grDevices::quartz(type = "pdf", file = file, width = width, height = height)
-  } else {
-    grDevices::pdf(file, width = width, height = height)
+.try_devices <- function(p, file, openers) {
+  for (open_dev in openers) {
+    ok <- tryCatch({
+      open_dev(file)
+      print(p)
+      grDevices::dev.off()
+      TRUE
+    }, error = function(e) {
+      if (grDevices::dev.cur() > 1) grDevices::dev.off()
+      FALSE
+    })
+    if (ok) return(invisible(TRUE))
   }
-}
-
-.open_png <- function(file, width, height, dpi) {
-  if (requireNamespace("ragg", quietly = TRUE)) {
-    ragg::agg_png(file, width = width, height = height, units = "in",
-                  res = dpi, background = "white")
-  } else if (capabilities("cairo")) {
-    grDevices::png(file, width = width, height = height, units = "in",
-                   res = dpi, type = "cairo", bg = "white")
-  } else {
-    grDevices::png(file, width = width, height = height, units = "in",
-                   res = dpi, type = "quartz", bg = "white")
-  }
+  stop("no working graphics device for ", file)
 }
 
 save_all <- function(p, out, width, height, dpi = 300) {
   dir.create(dirname(out), recursive = TRUE, showWarnings = FALSE)
-  .open_pdf(paste0(out, ".pdf"), width, height); print(p); grDevices::dev.off()
-  .open_png(paste0(out, ".png"), width, height, dpi); print(p); grDevices::dev.off()
-  svglite::svglite(paste0(out, ".svg"), width = width, height = height)
-  print(p); grDevices::dev.off()
+  mac <- capabilities("aqua")
+  .try_devices(p, paste0(out, ".pdf"), c(
+    if (capabilities("cairo")) list(function(f) grDevices::cairo_pdf(f, width = width, height = height)),
+    if (mac) list(function(f) grDevices::quartz(type = "pdf", file = f, width = width, height = height)),
+    list(function(f) grDevices::pdf(f, width = width, height = height, family = "sans"))))
+  .try_devices(p, paste0(out, ".png"), c(
+    if (requireNamespace("ragg", quietly = TRUE)) list(function(f) ragg::agg_png(f, width = width, height = height, units = "in", res = dpi, background = "white")),
+    if (capabilities("cairo")) list(function(f) grDevices::png(f, width = width, height = height, units = "in", res = dpi, type = "cairo", bg = "white")),
+    if (mac) list(function(f) grDevices::png(f, width = width, height = height, units = "in", res = dpi, type = "quartz", bg = "white"))))
+  .try_devices(p, paste0(out, ".svg"), list(
+    function(f) svglite::svglite(f, width = width, height = height)))
   invisible(out)
 }

@@ -27,9 +27,13 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-PYTHON=${PYTHON:-python}
-PYMOL=${PYMOL:-pymol}
-RSCRIPT=${RSCRIPT:-Rscript}
+# Prefer the active conda environment's own tools: other installs earlier on
+# PATH (e.g. a system R in /usr/local/bin) would otherwise shadow them.
+ENVBIN=${CONDA_PREFIX:+$CONDA_PREFIX/bin}
+pick() { if [ -n "$ENVBIN" ] && [ -x "$ENVBIN/$1" ]; then echo "$ENVBIN/$1"; else echo "$1"; fi; }
+PYTHON=${PYTHON:-$(pick python)}
+PYMOL=${PYMOL:-$(pick pymol)}
+RSCRIPT=${RSCRIPT:-$(pick Rscript)}
 SUMMARY=${SUMMARY:-data/sd_summary.tsv}
 EXAMPLES=${EXAMPLES:-"3g9a_B 8h5u_B 9fww_B 8k33_B"}
 export PYTHONDONTWRITEBYTECODE=1
@@ -46,6 +50,7 @@ if [ "${1:-}" = "--fresh-summary" ]; then
   curl -fsSL "https://sabdab.opig.stats.ox.ac.uk/api/download/all-single-domain-summary" -o "$SUMMARY"
 fi
 STEPS=${*:-$ALL_STEPS}
+echo "using: $PYTHON | $RSCRIPT | $PYMOL"
 want() { [[ " $STEPS " == *" $1 "* ]]; }
 say() { printf '\n== %s\n' "$*"; }
 mkdir -p results
