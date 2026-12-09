@@ -13,13 +13,13 @@ dependencies:
   - matplotlib
   - pillow
   - biopython
+  - freesasa-python=2.2.1     # SASA (Lee-Richards); prebuilt for Linux and macOS
   - pymol-open-source        # structure renders (optional step "render")
   - r-base>=4.3
   - r-ggplot2>=3.5
   - r-ragg
   - pip
   - pip:
-      - freesasa==2.2.1      # SASA (Lee-Richards)
       - hmmer==3.4.0.2       # hmmalign binary for IMGT numbering
       - truststore>=0.10     # use the OS certificate store (works behind
                              # HTTPS-inspecting firewalls)

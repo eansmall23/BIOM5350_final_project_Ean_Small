@@ -24,6 +24,20 @@ conda the environment may never finish solving (see Troubleshooting).
 Everything is written to `results/`; the finished figure panels are collected
 in `results/figure/`.
 
+**No conda (e.g. CoCalc or a shared Linux server).** Install Miniforge in your home
+folder first; this needs no administrator rights:
+
+```bash
+curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
+bash Miniforge3-$(uname)-$(uname -m).sh -b -p ~/miniforge3
+~/miniforge3/bin/conda init bash
+```
+
+Open a new terminal, then run the quick start above. Afterwards, `conda clean -a -y` frees
+about 1 GB of downloaded package files. Everything together (Miniforge, the
+environment and the results) needs about 3–4 GB of disk space and internet access
+(to download structures from SAbDab and the RCSB PDB).
+
 **How long it takes:** creating the environment takes about 5–10 min the first time. A full run takes about 10 min, most of it
 downloading ~1,100 structure files and computing surface areas; the results
 take ~700 MB. Later runs reuse the downloaded files, and running one
