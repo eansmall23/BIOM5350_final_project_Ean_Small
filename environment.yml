@@ -1,0 +1,24 @@
+# conda env create -f environment.yml && conda activate vhh-bsa
+name: vhh-bsa
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - umap-learn
+  - matplotlib
+  - pillow
+  - biopython
+  - pymol-open-source        # structure renders (optional step "render")
+  - r-base>=4.3
+  - r-ggplot2>=3.5
+  - r-svglite
+  - r-ragg
+  - pip
+  - pip:
+      - freesasa==2.2.1      # SASA (Lee-Richards)
+      - hmmer==3.4.0.2       # hmmalign binary for IMGT numbering
+      - logomaker==0.8.7     # sequence logos
