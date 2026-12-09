@@ -78,12 +78,11 @@ structure was dropped is in `results/superposition_qc.csv` and `results/bsa/skip
 |---|---|---|---|
 | a | Workflow schematic | `make_workflow_panel.py` | `a_workflow/workflow_panel_grid.*` |
 | b | CDR ensemble (439) | `chimerax/bsa_ensemble.py`, `chimerax/bsa_single.py` | `b_ensemble/*.cxs` (images rendered interactively in ChimeraX) |
-| c | CDR length histograms | `R/plot_cdr_lengths.R` | `c_cdr_lengths/` |
+| c | CDR length histograms (one per CDR) | `R/plot_cdr_lengths.R` | `c_cdr_lengths/` |
 | d, e | UMAP by CDR3 length / hallmark | `src/sequence_embedding.py`, `R/plot_sequence_embedding.R` | `d_e_umap/` |
 | f | Most- vs second-most-buried region | `R/plot_bsa_scatter.R` | `f_bsa_scatter/` |
 | g | CDR3 length by most-buried region (+ stats printed) | `R/plot_cdr3_length_by_region.R` | `g_cdr3_by_region/` |
 | h | Example complexes (bars + structures) | `R/plot_bsa_examples.R`, `src/render_bsa_examples.py` | `h_examples/` |
-| — | PCA and other UMAP colourings | `R/plot_sequence_embedding.R` | `supplementary/` |
 
 ## Settings
 

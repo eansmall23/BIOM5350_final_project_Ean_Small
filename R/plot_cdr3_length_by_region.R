@@ -51,4 +51,4 @@ p <- ggplot(d, aes(top, CDR3_len, fill = top)) +
         axis.title.y = element_text(margin = margin(r = 8)),
         plot.margin = margin(10, 12, 8, 10))
 save_all(p, "results/bsa/cdr3_length_by_region", width = 4.6, height = 4.4)
-cat("wrote results/bsa/cdr3_length_by_region.{pdf,png,svg}\n")
+cat("wrote results/bsa/cdr3_length_by_region.png\n")

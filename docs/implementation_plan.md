@@ -147,7 +147,7 @@ Each phase lists what was built, the main decisions, and the checks that had to 
   - A compact workflow schematic for panel a.
 - **Decisions:**
   - One palette, ColorBrewer Spectral (CDR1 #66c2a5, CDR2 #fdae61, CDR3 #3288bd, framework #d53e4f), defined once in `src/bsa_palettes.py` and passed to R.
-  - Every output saved as PDF, PNG and SVG.
+  - Every plot saved as a 300-dpi PNG; only the panels used in the figure are drawn.
 - **Checks:**
   - Panel labels were checked against the data. This caught panel h, where 9FWW and 8K33 were swapped.
   - The schematic's counts are read from `pipeline_counts.json`, so they can't drift from the data.

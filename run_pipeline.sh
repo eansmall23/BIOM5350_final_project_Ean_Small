@@ -118,15 +118,14 @@ fi
 if want figure; then
   say "figure: collecting panels into results/figure/"
   B=results/bsa; F=results/figure
-  rm -rf "$F"; mkdir -p "$F"/{a_workflow,b_ensemble,c_cdr_lengths,d_e_umap,f_bsa_scatter,g_cdr3_by_region,h_examples,supplementary/embedding,data}
-  cp $B/workflow/workflow_panel_grid.* $B/workflow/workflow_panel_strip.* "$F/a_workflow/" 2>/dev/null || true
+  rm -rf "$F"; mkdir -p "$F"/{a_workflow,b_ensemble,c_cdr_lengths,d_e_umap,f_bsa_scatter,g_cdr3_by_region,h_examples,data}
+  cp $B/workflow/workflow_panel_grid.png "$F/a_workflow/" 2>/dev/null || true
   cp results/chimerax/*.cxs "$F/b_ensemble/" 2>/dev/null || true
-  cp $B/cdr_length_histograms*.* "$F/c_cdr_lengths/"
-  cp $B/embedding/umap_full_by_cdr3_length.* $B/embedding/umap_full_by_hallmark.* "$F/d_e_umap/"
-  cp $B/embedding/*.{pdf,png,svg} "$F/supplementary/embedding/"
-  cp $B/bsa_top2_ggplot.* "$F/f_bsa_scatter/"
-  cp $B/cdr3_length_by_region.* "$F/g_cdr3_by_region/"
-  cp $B/bsa_examples_ggplot.* "$F/h_examples/"
+  cp $B/cdr_length_histograms_CDR*.png "$F/c_cdr_lengths/"
+  cp $B/embedding/umap_full_by_cdr3_length.png $B/embedding/umap_full_by_hallmark.png "$F/d_e_umap/"
+  cp $B/bsa_top2_ggplot.png "$F/f_bsa_scatter/"
+  cp $B/cdr3_length_by_region.png "$F/g_cdr3_by_region/"
+  cp $B/bsa_examples_ggplot.png "$F/h_examples/"
   cp $B/example_renders/*.png "$F/h_examples/" 2>/dev/null || true
   cp results/chimerax/examples/*.cxs "$F/h_examples/" 2>/dev/null || true
   cp $B/cdr_bsa.csv $B/region_ranking.csv $B/skipped.tsv results/vhh_table.csv \

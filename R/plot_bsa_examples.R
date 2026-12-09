@@ -55,4 +55,4 @@ p <- ggplot(d, aes(region, pct, fill = region)) +
   )
 
 save_all(p, out, width = 9, height = 3.6)
-cat("wrote", out, ".pdf/.png/.svg\n")
+cat("wrote", out, ".png\n")

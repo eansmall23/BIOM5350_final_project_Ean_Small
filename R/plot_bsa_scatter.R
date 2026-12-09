@@ -63,4 +63,4 @@ p <- ggplot(d, aes(top_val, second_val, fill = top)) +
   )
 
 save_all(p, out, width = 5.6, height = 5.6)
-cat("wrote", out, ".pdf/.png/.svg (", nrow(d), "points )\n")
+cat("wrote", out, ".png (", nrow(d), "points )\n")

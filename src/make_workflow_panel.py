@@ -1,8 +1,7 @@
 """Compact workflow schematic sized for a figure panel (print size, text >= 7 pt).
 
   python src/make_workflow_panel.py
-Writes results/bsa/workflow/workflow_panel_strip.{pdf,svg,png}   7.2 x 2.5 in, 1 row
-       results/bsa/workflow/workflow_panel_grid.{pdf,svg,png}    4.8 x 3.9 in, 3 x 2
+Writes results/bsa/workflow/workflow_panel_grid.png   4.8 x 3.9 in, 3 x 2 cards
 Run after render_workflow_images.py and render_bsa_examples.py.
 """
 import json
@@ -123,19 +122,12 @@ def draw_scatter(fig, box):
     ax.set_facecolor("none")
 
 
-def build(layout):
-    if layout == "strip":
-        W, H = 7.2, 2.5
-        ncol, nrow = 6, 1
-        ncards, x0, gap_x, gap_y = 6, 0.05, 0.12, 0
-        cw = (W - 2 * x0 - (ncards - 1) * gap_x) / ncards     # fits exactly
-        ch, y_top = 2.08, 2.44
-    else:  # grid
-        W, H = 4.8, 3.9
-        ncol, nrow = 3, 2
-        x0, gap_x, gap_y = 0.05, 0.16, 0.2
-        cw = (W - 2 * x0 - 2 * gap_x) / 3
-        ch, y_top = 1.72, 3.66            # colour key sits above the cards
+def build():
+    W, H = 4.8, 3.9
+    ncol, nrow = 3, 2
+    x0, gap_x, gap_y = 0.05, 0.16, 0.2
+    cw = (W - 2 * x0 - 2 * gap_x) / 3
+    ch, y_top = 1.72, 3.66            # colour key sits above the cards
     fig = plt.figure(figsize=(W, H), dpi=600)
     fig.patch.set_facecolor("white")
     bg = fig.add_axes([0, 0, 1, 1])
@@ -197,8 +189,8 @@ def build(layout):
             bg.plot([xs, xs, xe], [ya - 0.01, gy, gy], c=INK2, lw=0.9)
             arrow((xe, gy), (xe, yb + ch + 0.012))
 
-    # colour key along the bottom
-    ky = 0.12 if layout == "strip" else H - 0.11
+    # colour key above the cards
+    ky = H - 0.11
     names = [("CDR1", P["CDR1"]), ("CDR2", P["CDR2"]), ("CDR3", P["CDR3"]),
              ("Framework", P["Framework"])]
     total = sum(0.16 + 0.05 * len(n) + 0.18 for n, _ in names)
@@ -210,12 +202,10 @@ def build(layout):
         bg.text(kx + 0.13, ky, n, fontsize=SMALL_PT, color=INK, va="center")
         kx += 0.16 + 0.05 * len(n) + 0.18
 
-    out = os.path.join(OUTDIR, f"workflow_panel_{layout}")
-    for ext in ("pdf", "svg", "png"):
-        fig.savefig(f"{out}.{ext}", facecolor="white")
+    out = os.path.join(OUTDIR, "workflow_panel_grid")
+    fig.savefig(f"{out}.png", facecolor="white")
     plt.close(fig)
     print("wrote", out, f"({W} x {H} in)")
 
 
-for lay in ("strip", "grid"):
-    build(lay)
+build()

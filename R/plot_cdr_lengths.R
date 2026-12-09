@@ -73,33 +73,12 @@ hist_one <- function(dd, fill, xlab) {
     theme_bsa
 }
 
-# combined: three panels; the strips sit below each panel as its x-axis title
+# x-axis titles
 lab <- c(CDR1 = "CDR1 length (residues)", CDR2 = "CDR2 length (residues)",
          CDR3 = "CDR3 length (residues)")
-p <- ggplot(d, aes(len, fill = cdr)) +
-  geom_histogram(binwidth = 1, boundary = 0.5, colour = "black",
-                 linewidth = 0.2) +
-  facet_wrap(~cdr, nrow = 1, scales = "free", strip.position = "bottom",
-             labeller = as_labeller(lab)) +
-  scale_fill_manual(values = cols, guide = "none") +
-  scale_x_continuous(breaks = function(l) {
-    s <- tick_step(diff(l))
-    seq(ceiling(l[1] / s) * s, floor(l[2]), s)
-  }) +
-  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
-  labs(x = NULL, y = "Count") +
-  theme_bsa +
-  theme(strip.placement = "outside",
-        strip.background = element_blank(),
-        strip.text = element_text(colour = ink, size = 13,
-                                  margin = margin(t = 6, b = 4)),
-        strip.clip = "off",
-        panel.spacing = unit(42, "pt"))
-save_all(p, out, width = 11, height = 3.6)
-
-# individual panels
+# one panel per CDR
 for (k in names(cols)) {
   save_all(hist_one(d[d$cdr == k, ], cols[[k]], lab[[k]]),
            paste0(out, "_", k), width = 4, height = 3.4)
 }
-cat("wrote", out, "(+ _CDR1/_CDR2/_CDR3) .pdf/.png/.svg\n")
+cat("wrote", paste0(out, "_{CDR1,CDR2,CDR3}.png"), "\n")

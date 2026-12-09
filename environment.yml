@@ -15,7 +15,6 @@ dependencies:
   - pymol-open-source        # structure renders (optional step "render")
   - r-base>=4.3
   - r-ggplot2>=3.5
-  - r-svglite
   - r-ragg
   - pip
   - pip:
