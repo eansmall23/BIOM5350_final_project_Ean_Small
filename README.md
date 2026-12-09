@@ -97,7 +97,7 @@ Set these as environment variables, e.g. `BSA_PALETTE=okabe_ito ./run_pipeline.s
 | `EXAMPLES` | `3g9a_B 8h5u_B 9fww_B 8k33_B` | complexes shown in panel h |
 | `FIG_FONT` | Arial (macOS) / sans | font for all plots |
 | `PYTHON`, `PYMOL`, `RSCRIPT`, `CHIMERAX` | on `PATH` | executables to use |
-| `SSL_CERT_FILE` | unset | CA bundle, if a corporate proxy intercepts HTTPS |
+| `SSL_CERT_FILE` | unset | CA bundle to use instead of the system certificates (rarely needed, see Troubleshooting) |
 
 **Reproducing the paper and updating the data.** SAbDab is updated weekly. `data/sd_summary.tsv` is the
 snapshot used for the figure (downloaded 15 Nov 2026), so the default run
@@ -108,6 +108,22 @@ reproduces the published numbers. To analyse the current database instead, run:
 ```
 
 This downloads today's summary into `data/` and runs everything on it.
+
+## Troubleshooting
+
+**`CERTIFICATE_VERIFY_FAILED` when downloading.** Your network (typically a
+corporate or university firewall such as Netskope or Zscaler) inspects HTTPS,
+and Python doesn't trust the firewall's certificate. The pipeline uses your
+operating system's certificates (the ones your browser trusts) through the `truststore`
+package. If you created the environment before this was added, run:
+
+```bash
+conda activate vhh-bsa
+conda env update -f environment.yml     # or: pip install truststore
+```
+
+If it still fails, ask IT for the firewall's root certificate and run
+`export SSL_CERT_FILE=/path/to/certificate-bundle.pem` before `./run_pipeline.sh`.
 
 ## Methods in brief
 

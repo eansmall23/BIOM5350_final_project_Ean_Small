@@ -32,6 +32,9 @@ import urllib.request
 from collections import defaultdict
 
 import freesasa
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from net import stop_if_certificate_error  # noqa: E402  (also sets up HTTPS)
 import numpy as np
 
 REGIONS = {
@@ -43,6 +46,7 @@ WATER = {"HOH", "WAT", "DOD"}
 # Default trust store; behind a TLS-inspecting proxy set SSL_CERT_FILE to a
 # bundle that includes the proxy's root certificate.
 SSL_CTX = ssl.create_default_context(cafile=os.environ.get("SSL_CERT_FILE"))
+# (src/net.py has already switched Python to the OS trust store if possible)
 
 
 def region_of(pos):
@@ -67,6 +71,7 @@ def fetch_cif(pdb4, cache):
                 fh.write(data)
             return path
         except Exception as e:  # noqa: BLE001
+            stop_if_certificate_error(e)
             err = e
             time.sleep(2 * (attempt + 1))
     raise RuntimeError(f"{pdb4}: download failed: {err}")

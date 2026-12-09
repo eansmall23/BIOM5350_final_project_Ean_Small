@@ -191,6 +191,7 @@ Each phase lists what was built, the main decisions, and the checks that had to 
 | A SAbDab download batch failed silently, leaving 506 chains instead of 606 | Clean-copy acceptance test | Retries, resumable downloads, hard failure if anything is missing; same for RCSB |
 | Methods named the wrong superposition reference (12PG instead of 6XYM) | Comparing the methods with the clean run's output | Corrected in both copies; 12PG is only the display structure |
 | R's cairo device needed XQuartz on macOS | Export errors | Device fallback (cairo, then Quartz, then base PDF; ragg for PNG) |
+| Downloads failed with `CERTIFICATE_VERIFY_FAILED` on a network that inspects HTTPS; Python doesn't use the macOS certificate store | First run from a fresh GitHub clone (the earlier tests had the certificate configured by hand) | Use the operating system's trust store via `truststore`; stop immediately with instructions on certificate errors instead of retrying |
 
 ## 7. Limitations and possible extensions
 

@@ -33,6 +33,9 @@ import tempfile
 import time
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from net import stop_if_certificate_error  # noqa: E402  (also sets up HTTPS)
+
 API = "https://sabdab.opig.stats.ox.ac.uk/api/download/structures"
 # IMGT-gapped profile HMMs from ANARCI (BSD-3; Dunbar & Deane 2016). The one
 # used here (alpaca_H) is bundled in data/hmm/, so ANARCI need not be installed.
@@ -113,6 +116,7 @@ def download(rows, cif_dir, batch=100, retries=4):
                     blob = resp.read()
                 break
             except Exception as exc:                        # noqa: BLE001
+                stop_if_certificate_error(exc)
                 print(f"  ! batch {i // batch + 1} attempt {attempt} failed: "
                       f"{exc}", file=sys.stderr)
                 time.sleep(15 * attempt)
