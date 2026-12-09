@@ -171,7 +171,9 @@ If it still fails, ask IT for the firewall's root certificate and run
   N 1.55, O 1.52, S/other 1.80 Å). Per atom, BSA = SASA(nanobody alone) −
   SASA(nanobody in complex), summed by IMGT region.
 - **Sequences**: full SAbDab VH sequences, IMGT-aligned; UMAP (Hamming,
-  15 neighbours, min_dist 0.3, seed 42) and PCA (one-hot).
+  15 neighbours, min_dist 0.3, seed 42; rotated/reflected onto the stored
+  layout in `data/umap_reference.csv` so it is drawn the same way on every
+  computer) and PCA (one-hot).
 
 The full methods text is in [`docs/methods.md`](docs/methods.md).
 
@@ -184,6 +186,7 @@ environment.yml       conda environment (Python, PyMOL, R)
 data/
   sd_summary.tsv      SAbDab single-domain summary snapshot (15 Nov 2026)
   hmm/alpaca_H.hmm    IMGT profile HMM from ANARCI
+  umap_reference.csv  published UMAP layout, used only to orient new UMAPs
 src/                  Python: data, numbering, superposition, BSA, sequence analyses, PyMOL renders
 R/                    ggplot2 figure panels
 chimerax/             ChimeraX session scripts

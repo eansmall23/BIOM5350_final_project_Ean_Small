@@ -66,7 +66,7 @@ Atom BSA values were summed by IMGT region to give BSA for CDR1, CDR2, CDR3 and 
 
 CDR lengths and all sequence analyses used the full variable-domain sequence from SAbDab rather than the residues modelled in the crystal structure, so that disordered loop residues were counted.
 
-**Sequence embedding.** IMGT-aligned sequences (all positions, or CDR positions only) were one-hot encoded (20 amino acids plus gap) for principal component analysis (scikit-learn 1.9.1) [ref]. They were also integer encoded for UMAP (umap-learn 0.5.12; Hamming distance, 15 neighbours, minimum distance 0.3, random seed 42) [ref]. Pairwise sequence identity was calculated over IMGT positions occupied in both sequences.
+**Sequence embedding.** IMGT-aligned sequences (all positions, or CDR positions only) were one-hot encoded (20 amino acids plus gap) for principal component analysis (scikit-learn 1.9.1) [ref]. They were also integer encoded for UMAP (umap-learn 0.5.12; Hamming distance, 15 neighbours, minimum distance 0.3, random seed 42) [ref]. Because a UMAP layout is defined only up to rotation and reflection, and can come out flipped on different hardware despite the fixed seed, each embedding was rigidly rotated or reflected (orthogonal Procrustes, no scaling, so all distances are unchanged) onto a stored reference layout so that it is drawn in the same orientation on every computer. Pairwise sequence identity was calculated over IMGT positions occupied in both sequences.
 
 ## Statistics
 

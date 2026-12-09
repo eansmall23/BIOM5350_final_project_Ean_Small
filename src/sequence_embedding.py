@@ -12,6 +12,12 @@ PCA  : on one-hot encoding (21 symbols per aligned position, '-' = gap)
 UMAP : on the integer-encoded alignment with Hamming distance
        (= fraction of aligned positions that differ)
 
+UMAP's layout is only defined up to rotation and reflection, and it can come
+out flipped on a different computer even with a fixed seed (floating-point
+differences). Each UMAP is therefore rotated/reflected (no scaling, so all
+distances are unchanged) to best match the published layout stored in
+data/umap_reference.csv, so the figure looks the same everywhere.
+
 Writes results/bsa/embedding/sequence_embedding.csv (coords + metadata) and
 pca_variance.csv.      python src/sequence_embedding.py
 """
@@ -74,6 +80,24 @@ rows = pd.DataFrame({"id": ids})
 var_rows = []
 import umap  # noqa: E402  (slow import; after the cheap checks)
 
+REF = "data/umap_reference.csv"
+
+
+def orient(emb, name):
+    """Rigidly rotate/reflect `emb` onto the published layout (Procrustes)."""
+    if not os.path.exists(REF):
+        return emb
+    ref = pd.read_csv(REF).set_index("id")
+    keep = [i for i, v in enumerate(ids) if v in ref.index]
+    if len(keep) < 10:
+        return emb
+    A = emb[keep]
+    B = ref.loc[[ids[i] for i in keep], [f"{name}_UMAP1", f"{name}_UMAP2"]].to_numpy()
+    ma, mb = A.mean(0), B.mean(0)
+    U, _, Vt = np.linalg.svd((A - ma).T @ (B - mb))
+    return (emb - ma) @ (U @ Vt) + mb
+
+
 for name, fc in feature_sets.items():
     # aligned matrix of symbols
     M = np.array([[res[v].get(c, "-") for c in fc] for v in ids])
@@ -91,6 +115,7 @@ for name, fc in feature_sets.items():
 
     emb = umap.UMAP(n_neighbors=15, min_dist=0.3, metric="hamming",
                     random_state=SEED).fit_transform(idx)
+    emb = orient(emb, name)
     rows[f"{name}_UMAP1"], rows[f"{name}_UMAP2"] = emb[:, 0], emb[:, 1]
     print(f"{name}: {len(fc)} aligned positions, {onehot.shape[1]} informative "
           f"one-hot features, PC1 {100*pca.explained_variance_ratio_[0]:.1f}% "

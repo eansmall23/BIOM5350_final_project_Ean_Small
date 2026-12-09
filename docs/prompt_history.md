@@ -123,7 +123,7 @@ Every prompt typed to the AI coding assistant ([Claude Code](https://claude.com/
 59. `16:34 UTC` use just the 439 structures with targets
 60. `16:37 UTC` can you create a cool workflow schematic using images that shows how we did everything
 61. `16:38 UTC` i also want to generate a PCA or UMAP of the sequences to show their similarity or clustering. can you help me do that?  *(sent while Claude was working)*
-62. `16:42 UTC` okay the workflow schematic looks nice but can you make it <user>r so that it could fit into panel A of my figure and still be readable?
+62. `16:42 UTC` okay the workflow schematic looks nice but can you make it smaller so that it could fit into panel A of my figure and still be readable?
 63. `16:46 UTC` amazing, thank you. okay how do i interpret the different umap and pca plots?
 64. `16:58 UTC` interesting, so generally, if they have the same hallmark/tetrad, then their overall sequence is much similar?
 65. `16:58 UTC` right, when you compare the full sequence alignment, it does
@@ -151,3 +151,72 @@ Every prompt typed to the AI coding assistant ([Claude Code](https://claude.com/
 79. `00:35 UTC` how long will the test run take? and also, can we add a step to download chimerax? if they don't have it?
 80. `00:38 UTC` can you also include an implementation plan cultivated with AI to be included for the code base of this project? and i will also need to add the prompt history to the github too
 81. `00:43 UTC` yea i want to remove the <env> conda environment prompts. im gonna be done after this, also how do i push
+
+## Session 9, continued — 2026-12-09 (testing the repository on other computers)
+
+82. `01:27 UTC` okay i git cloned this into my desktop and tried running it and get this url error [image]
+83. `01:29 UTC` how do i push the fix and update my clone?
+84. `01:41 UTC` sorry i deleted those, cause we don't need them *(sent while Claude was working)*
+85. `01:50 UTC` did it work
+86. `12:41 UTC` amazing, it worked. i think for simplicity though, we should just save a png of the grpahs not also a pdf and svg
+87. `12:41 UTC` and also, just the individual histograms *(sent while Claude was working)*
+88. `12:42 UTC` and only the umaps that we use so colored by tetrad and cdr3 length *(sent while Claude was working)*
+89. `12:43 UTC` and then also get rid of the strip worflow diagram
+90. `12:44 UTC` so when i push this, i am naming it the commit line and then it basically refreshes all the documents in github?
+91. `14:33 UTC` i cloned the repo to a different computer to try and run the whole thing from scratch, but when i try to create the environment, i get these errors and it never solves the enviornment?
+
+   ```text
+   (base) <host>:vhh-bsa-paratope <user>$ conda env create -f environment.yml
+   Collecting package metadata (repodata.json): - WARNING conda.models.version:get_matcher(544): Using .* with relational operator is superfluous and deprecated and will be removed in a future version of conda. Your spec was 1.8.0.*, but conda is ignoring the .* and treating it as 1.8.0
+   WARNING conda.models.version:get_matcher(544): Using .* with relational operator is superfluous and deprecated and will be removed in a future version of conda. Your spec was 1.9.0.*, but conda is ignoring the .* and treating it as 1.9.0
+   WARNING conda.models.version:get_matcher(544): Using .* with relational operator is superfluous and deprecated and will be removed in a future version of conda. Your spec was 1.7.1.*, but conda is ignoring the .* and treating it as 1.7.1
+   WARNING conda.models.version:get_matcher(544): Using .* with relational operator is superfluous and deprecated and will be removed in a future version of conda. Your spec was 1.6.0.*, but conda is ignoring the .* and treating it as 1.6.0
+   done
+   ```
+92. `16:09 UTC` how long should be collecting package metadata for?
+93. `16:10 UTC` oh its loading it looks like
+94. `16:10 UTC` yea now its solving the environment
+95. `16:14 UTC` still solving
+96. `16:14 UTC` 22.11.1
+97. `16:22 UTC` it says condavalue error: you have chosen a non-default solver backebend(libmamba) but it was not recognized. chose one of: classic.
+
+   ```text
+   i did all the above though
+   ```
+98. `16:59 UTC` yea its still not working, gets stuck on the solving environment
+99. `17:52 UTC` i downloaded, but it still says 22.11.1
+
+   ```text
+   Running `shell init`, which:
+    - modifies RC file: "~/.bash_profile"
+    - generates config for root prefix: "~/Downloads/yes"
+    - sets mamba executable to: "~/Downloads/yes/bin/mamba"
+   The following has been added in your "~/.bash_profile" file
+
+   # >>> mamba initialize >>>
+   # !! Contents within this block are managed by 'mamba shell init' !!
+   export MAMBA_EXE='~/Downloads/yes/bin/mamba';
+   export MAMBA_ROOT_PREFIX='~/Downloads/yes';
+   __mamba_setup="$("$MAMBA_EXE" shell hook --shell bash --root-prefix "$MAMBA_ROOT_PREFIX" 2> /dev/null)"
+   if [ $? -eq 0 ]; then
+       eval "$__mamba_setup"
+   else
+       alias mamba="$MAMBA_EXE"  # Fallback on help from mamba activate
+   fi
+   unset __mamba_setup
+   # <<< mamba initialize <<<
+
+   Thank you for installing Miniforge3!
+   (base) <host>:Downloads <user>$ which conda
+   /opt/anaconda3/bin/conda
+   (base) <host>:Downloads <user>$ conda -version
+   usage: conda [-h] [-V] command ...
+   conda: error: the following arguments are required: command
+   (base) <host>:Downloads <user>$ conda --version
+   conda 22.11.1
+   ```
+100. `18:52 UTC` okay it finally worked, do we need to adjust the git hub repo at all?
+101. `18:54 UTC` okay pushed, the run finished with 439 too so it should be good to go?
+102. `19:25 UTC` the panels match, but i actually need to clone this repo into my cocalc account, which does not have conda. how do i install it so my graders can use it
+103. `21:03 UTC` okay nice, and last thing, can we update our chat history in the repo?
+104. `21:22 UTC` the umaps do not look the same as before..? they look upside down?
