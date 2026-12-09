@@ -110,6 +110,20 @@ This downloads today's summary into `data/` and runs everything on it.
 
 ## Troubleshooting
 
+**`conda env create` hangs at "Solving environment".** Older conda versions use a slow
+solver that can take hours on an environment with both R and PyMOL. Switch to the fast
+solver (the default since conda 23.10) and try again:
+
+```bash
+conda update -n base conda
+conda install -n base conda-libmamba-solver
+conda config --set solver libmamba
+conda env create -f environment.yml
+```
+
+The "Using .* with relational operator is superfluous" warnings come from conda-forge's
+package index and are harmless.
+
 **`CERTIFICATE_VERIFY_FAILED` when downloading.** Your network (typically a
 corporate or university firewall such as Netskope or Zscaler) inspects HTTPS,
 and Python doesn't trust the firewall's certificate. The pipeline uses your

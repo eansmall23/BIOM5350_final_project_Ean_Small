@@ -2,6 +2,7 @@
 name: vhh-bsa
 channels:
   - conda-forge
+  - nodefaults               # never mix in Anaconda "defaults" (slow, conflicting solves)
 dependencies:
   - python=3.11
   - numpy
