@@ -18,6 +18,9 @@ conda activate vhh-bsa
 ./run_pipeline.sh
 ```
 
+Needs conda 23.10 or newer, or [Miniforge](https://github.com/conda-forge/miniforge); with older
+conda the environment may never finish solving (see Troubleshooting).
+
 Everything is written to `results/`; the finished figure panels are collected
 in `results/figure/`.
 
@@ -110,19 +113,22 @@ This downloads today's summary into `data/` and runs everything on it.
 
 ## Troubleshooting
 
-**`conda env create` hangs at "Solving environment".** Older conda versions use a slow
-solver that can take hours on an environment with both R and PyMOL. Switch to the fast
-solver (the default since conda 23.10) and try again:
+**`conda env create` hangs at "Solving environment".** Conda older than 23.10
+(check with `conda --version`) uses a slow solver that may never finish on an
+environment with both R and PyMOL, and older Anaconda installs often can't add the
+fast solver. Install [Miniforge](https://github.com/conda-forge/miniforge), a small
+conda that uses conda-forge and the fast solver by default:
 
 ```bash
-conda update -n base conda
-conda install -n base conda-libmamba-solver
-conda config --set solver libmamba
-conda env create -f environment.yml
+curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
+bash Miniforge3-$(uname)-$(uname -m).sh -b -p ~/miniforge3
+~/miniforge3/bin/conda init "$(basename "$SHELL")"
 ```
 
-The "Using .* with relational operator is superfluous" warnings come from conda-forge's
-package index and are harmless.
+Open a new terminal (`which conda` should now show `miniforge3`) and run
+`conda env create -f environment.yml` again; it should solve in under a minute.
+An existing Anaconda install is left in place. The "Using .* with relational
+operator is superfluous" warnings are harmless.
 
 **`CERTIFICATE_VERIFY_FAILED` when downloading.** Your network (typically a
 corporate or university firewall such as Netskope or Zscaler) inspects HTTPS,
